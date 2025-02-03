@@ -5,7 +5,7 @@
 *Salmonella* variant-calling pipeline
 
 ## Getting the list of Salmonella SRAs
-I downloaded new SRA accessions using edirect/eutilities. This was the command I used to filter for salmonella full genome sequences in the SRA archive. The list is saved as `SraAccList.txt` in the project directory.
+I downloaded new Sequence Read Archive (SRA) accessions using edirect/eutilities. This was the command I used to filter for salmonella full genome sequences in the SRA archive. The list is saved as `SraAccList.txt` in the project directory.
 ```bash!
 esearch -db sra -query "txid28901[Organism:exp] AND (cluster_public[prop] AND 'biomol dna'[Properties] AND 'library layout paired'[Properties] AND 'platform illumina'[Properties] AND 'strategy wgs'[Properties] OR 'strategy wga'[Properties] OR 'strategy wcs'[Properties] OR 'strategy clone'[Properties] OR 'strategy finishing'[Properties] OR 'strategy validation'[Properties])" | efetch -format runinfo -mode xml | xtract -pattern Row -element Run > SraAccList.txt
 ```
